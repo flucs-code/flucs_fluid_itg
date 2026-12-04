@@ -1,0 +1,37 @@
+
+****************************************************************
+
+             ██████  ████
+            ███░░███░░███
+           ░███ ░░░  ░███  █████ ████  ██████   █████
+          ███████    ░███ ░░███ ░███  ███░░███ ███░░
+         ░░░███░     ░███  ░███ ░███ ░███ ░░░ ░░█████
+           ░███      ░███  ░███ ░███ ░███  ███ ░░░░███
+           █████     █████ ░░████████░░██████  ██████
+          ░░░░░     ░░░░░   ░░░░░░░░  ░░░░░░  ░░░░░░
+
+****************************************************************
+
+2026-12-04 14:57:30
+Version: 0.1.dev506+g3ad3f0961
+
+System: ColdITG2DFourier
+Solver: FourierSolver
+Precision: double
+Dealiasing method: two-thirds (rectangular, standard) 
+Effective solved grid: (nz, nx, ny) = (1, 341, 341)
+Timestepping method: classic Runge-Kutta 4 (continuous)
+Restart file: /pscratch/sd/t/tadkins/flucs_testing/runtime_testing/itg/double_restart/restart.initial.nc
+cuFFT wrapper: flucs
+netCDF output group: 0
+Initial condition reality error: 2.512e-15
+Total number of solved modes: 116281 / 262144 (44.36%)
+
+[ColdITG2DFourier] WARNING: Skipping linear matrix check.
+
+(0) NVIDIA A100-SXM4-40GB: 0.479 / 39.493 GB (1.21%)
+
+Starting at time 5.000e+04, dt 3.443e-02
+Finished at time 5.001e+04, dt 1.562e-02
+flucs given in 1 second (640 steps).
+
