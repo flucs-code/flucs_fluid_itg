@@ -101,17 +101,13 @@ def _validate_consistent(
 ) -> None:
     reference = np.asarray(values[contributing[0]])
     if not np.all(np.isfinite(reference)):
-        raise ValueError(
-            f"Non-finite {name!r} in a contributing output group."
-        )
+        raise ValueError(f"Non-finite {name!r} in a contributing output group.")
     for index in contributing[1:]:
         candidate = np.asarray(values[index])
         if (
             reference.shape != candidate.shape
             or not np.all(np.isfinite(candidate))
-            or not np.allclose(
-                reference, candidate, rtol=1e-10, atol=1e-12
-            )
+            or not np.allclose(reference, candidate, rtol=1e-10, atol=1e-12)
         ):
             raise ValueError(
                 f"Inconsistent {name!r} across contributing output groups."
@@ -206,9 +202,7 @@ def time_average_segments(
                     f"Variable {name!r} contains non-finite samples in the "
                     "selected window."
                 )
-            integral = np.trapezoid(
-                selected_values, selected_time, axis=0
-            )
+            integral = np.trapezoid(selected_values, selected_time, axis=0)
             if numerators[name] is None:
                 numerators[name] = integral
             else:
@@ -308,9 +302,7 @@ def load_profile_averages(
         gamma = np.asarray(gamma)
         if gamma.size == 0:
             gamma_values.append(np.nan)
-        elif not np.allclose(
-            gamma, gamma.flat[0], rtol=1e-10, atol=1e-12
-        ):
+        elif not np.allclose(gamma, gamma.flat[0], rtol=1e-10, atol=1e-12):
             raise ValueError("gamma_max varies within one output group.")
         else:
             gamma_values.append(float(gamma.flat[0]))
@@ -341,9 +333,7 @@ def load_profile_averages(
         parameters=consistency_values,
     )
 
-    reference_grid = variable_grids[first_name][
-        result.contributing_groups[0]
-    ]
+    reference_grid = variable_grids[first_name][result.contributing_groups[0]]
     for short_name, grids in variable_grids.items():
         _validate_consistent(
             grids, list(result.contributing_groups), f"{short_name} x grid"

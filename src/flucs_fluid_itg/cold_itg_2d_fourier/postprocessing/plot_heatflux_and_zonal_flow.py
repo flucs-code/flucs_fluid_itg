@@ -5,12 +5,11 @@ import pathlib as pl
 
 import matplotlib.pyplot as plt
 import numpy as np
+from flucs.postprocessing import FlucsPostProcessing
 from matplotlib.cm import ScalarMappable
 from matplotlib.colors import Normalize
 
-from flucs.postprocessing import FlucsPostProcessing
-
-from flucs_fluid_itg.cold_itg_2d_fourier.postprocessing._profile_helpers import (
+from flucs_fluid_itg.cold_itg_2d_fourier.postprocessing._profile_helpers import (  # noqa: E501
     parse_time_window,
     spectral_derivative,
     validate_time_segments,
@@ -31,7 +30,9 @@ def _group_ids(post, heatflux_path, profile_path, groups):
         try:
             selected = [int(group) for group in groups]
         except ValueError:
-            raise ValueError("Output groups must be integer identifiers.") from None
+            raise ValueError(
+                "Output groups must be integer identifiers."
+            ) from None
         missing = [
             group
             for group in selected
@@ -94,7 +95,9 @@ def _load_segments(post, heatflux_path, profile_path, groups):
     for index, (time, values, group_x) in enumerate(
         zip(profile_times, phi, x_grids)
     ):
-        if values.shape != (time.size, x.size) or not np.all(np.isfinite(values)):
+        if values.shape != (time.size, x.size) or not np.all(
+            np.isfinite(values)
+        ):
             raise ValueError(
                 f"Invalid zonal profiles in selected group {groups[index]}."
             )
@@ -117,7 +120,9 @@ def _time_bounds(heatflux_times, profile_times, requested):
         lower = max(lower, requested[0])
         upper = min(upper, requested[1])
     if upper <= lower:
-        raise ValueError("The selected diagnostics have no common time interval.")
+        raise ValueError(
+            "The selected diagnostics have no common time interval."
+        )
     return float(lower), float(upper)
 
 
@@ -145,7 +150,6 @@ def plot_heatflux_and_zonal_flow(post, args):
 
     # Iterate over simulations
     for run_path in run_paths:
-
         # Load the restart-separated time series
         selected_groups = _group_ids(
             post,
@@ -165,9 +169,7 @@ def plot_heatflux_and_zonal_flow(post, args):
             profile_paths[run_path],
             selected_groups,
         )
-        time_min, time_max = _time_bounds(
-            heatflux_times, profile_times, time
-        )
+        time_min, time_max = _time_bounds(heatflux_times, profile_times, time)
 
         # Restrict both diagnostics to their common time interval
         heatflux_segments = []
@@ -214,9 +216,7 @@ def plot_heatflux_and_zonal_flow(post, args):
         run_name = pl.Path(run_path).name
         figure_name = f"heatflux_zonal_flow_{run_name}"
         fig.canvas.manager.set_window_title(figure_name)
-        fig.suptitle(
-            rf"{run_name}: $t\in[{time_min:.4g},{time_max:.4g}]$"
-        )
+        fig.suptitle(rf"{run_name}: $t\in[{time_min:.4g},{time_max:.4g}]$")
 
         # Plot the heat flux
         for segment_time, segment_values in heatflux_segments:
@@ -253,7 +253,6 @@ def plot_heatflux_and_zonal_flow(post, args):
 
 
 if __name__ == "__main__":
-
     # Setup parser
     parser = argparse.ArgumentParser(
         parents=[FlucsPostProcessing.parser()],

@@ -47,7 +47,8 @@ class ZonalFlowForcing(FourierSystemForcing):
 
         if not np.isfinite(amplitude) or amplitude < 0.0:
             raise InvalidFlucsInputFileError(
-                "forcing.momentum_flux_amplitude must be finite and nonnegative."
+                "forcing.momentum_flux_amplitude must be finite "
+                "and nonnegative."
             )
         if (
             not isinstance(mode, int)
