@@ -24,7 +24,7 @@ def test_mean_heatflux_free_energy_and_profiles(tmp_path):
     """
     Reproduce scalar means and profile amplitudes after the initial transient.
     """
-    reference_dir = pl.Path(__file__).parent
+    reference_dir = pl.Path(__file__).parent / "ivanov2020_baseline"
 
     # Run the original single-precision input in an empty directory.
     with (
