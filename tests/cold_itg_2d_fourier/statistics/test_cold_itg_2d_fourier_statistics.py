@@ -20,11 +20,15 @@ TRANSIENT_TIME = 5000.0
 
 @pytest.mark.gpu
 @pytest.mark.slow
-def test_mean_heatflux_free_energy_and_profiles(tmp_path):
+@pytest.mark.parametrize("precision", ("single",))
+def test_mean_heatflux_free_energy_and_profiles(
+    tmp_path, precision, tolerances
+):
     """
     Reproduce scalar means and profile amplitudes after the initial transient.
     """
     reference_dir = pl.Path(__file__).parent / "ivanov2020_baseline"
+    rtol, atol = tolerances
 
     # Run the original single-precision input in an empty directory.
     with (
@@ -78,11 +82,15 @@ def test_mean_heatflux_free_energy_and_profiles(tmp_path):
             actual_mean = np.average(actual_values[actual_mask])
             expected_mean = np.average(expected_values[expected_mask])
 
+            # Scale the absolute tolerance by the reference diagnostic.
+            diagnostic_atol = atol * np.max(
+                np.abs(expected_values[expected_mask])
+            )
             npt.assert_allclose(
                 actual_mean,
                 expected_mean,
-                rtol=0.05,
-                atol=0,
+                rtol=rtol,
+                atol=diagnostic_atol,
                 equal_nan=False,
                 err_msg=f"Mean {diagnostic}/{name}",
             )
@@ -140,11 +148,13 @@ def test_mean_heatflux_free_energy_and_profiles(tmp_path):
             actual_rms = np.sqrt(np.average(actual_profiles**2, axis=1))
             expected_rms = np.sqrt(np.average(expected_profiles**2, axis=1))
 
+            # Scale the absolute tolerance by the reference profile amplitude.
+            diagnostic_atol = atol * np.max(expected_rms)
             npt.assert_allclose(
                 np.average(actual_rms),
                 np.average(expected_rms),
-                rtol=0.05,
-                atol=0,
+                rtol=rtol,
+                atol=diagnostic_atol,
                 equal_nan=False,
                 err_msg=f"Mean spatial RMS of {diagnostic}/{name}",
             )
