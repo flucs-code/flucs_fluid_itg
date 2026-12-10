@@ -13,10 +13,9 @@ pytest_plugins = ["flucs.testing.pytest_plugin"]
 
 
 @pytest.fixture
-def tolerances(precision):
+def tolerance(precision):
     """
-    Default numerical tolerances for each precision.
+    Machine epsilon for the selected precision.
     """
     dtype = np.float32 if precision == "single" else np.float64
-    eps = np.finfo(dtype).eps
-    return 100 * eps, 100 * eps
+    return np.finfo(dtype).eps

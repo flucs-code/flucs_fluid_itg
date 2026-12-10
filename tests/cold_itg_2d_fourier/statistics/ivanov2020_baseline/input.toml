@@ -26,16 +26,14 @@ method = "rk4"
 [time]
 dt_max = 0.04
 max_cfl = 0.8
-tfinal = 50000.0
+tfinal = 10000.0
 dt_method = "continuous"
-
-[init]
-method = "white_noise"
-amplitude = 1e-4
 
 [restart]
 write_restart_file = true
-restart_if_exists = true
+restart_if_exists = false
+restart_from = "restart.initial.nc"
+reset_time = true
 write_steps = 10000
 
 [output]

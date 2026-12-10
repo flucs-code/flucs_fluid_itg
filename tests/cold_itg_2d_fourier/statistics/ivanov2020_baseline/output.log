@@ -12,8 +12,8 @@
 
 ****************************************************************
 
-2026-12-04 08:36:42
-Version: 0.1.dev506+g3ad3f0961
+2026-12-10 12:07:17
+Version: 0.1.dev524+g47f473e82.d20260918
 
 System: ColdITG2DFourier
 Solver: FourierSolver
@@ -21,32 +21,19 @@ Precision: single
 Dealiasing method: two-thirds (rectangular, standard) 
 Effective solved grid: (nz, nx, ny) = (1, 341, 341)
 Timestepping method: classic Runge-Kutta 4 (continuous)
+Restart file: /mnt/newusers/ivanov/data/flucs/itg_tests/repo_test_statistics/restart.initial.nc
 cuFFT wrapper: flucs
 netCDF output group: 0
-Initial condition reality error: 0.000e+00
+Initial condition reality error: 1.349e-06
 Total number of solved modes: 116281 / 262144 (44.36%)
 
 [ColdITG2DFourier] WARNING: Skipping linear matrix check.
 
-(0) NVIDIA A100-SXM4-40GB: 0.465 / 39.493 GB (1.18%)
-(1) NVIDIA A100-SXM4-40GB: 0.416 / 39.493 GB (1.05%)
-(2) NVIDIA A100-SXM4-40GB: 0.416 / 39.493 GB (1.05%)
-(3) NVIDIA A100-SXM4-40GB: 0.416 / 39.493 GB (1.05%)
+(0) NVIDIA GeForce RTX 2080 Ti: 0.213 / 10.580 GB (2.01%)
 
-Starting at time 0.000e+00, dt 4.000e-02
-(3.865e+03) Est. wall time: 00:00:06:54 (2026-12-04 08:44:28)
-(7.675e+03) Est. wall time: 00:00:06:26 (2026-12-04 08:44:34)
-(1.143e+04) Est. wall time: 00:00:05:57 (2026-12-04 08:44:40)
-(1.516e+04) Est. wall time: 00:00:05:24 (2026-12-04 08:44:42)
-(1.889e+04) Est. wall time: 00:00:04:49 (2026-12-04 08:44:42)
-(2.252e+04) Est. wall time: 00:00:04:22 (2026-12-04 08:44:50)
-(2.612e+04) Est. wall time: 00:00:03:51 (2026-12-04 08:44:53)
-(2.960e+04) Est. wall time: 00:00:03:23 (2026-12-04 08:45:00)
-(3.311e+04) Est. wall time: 00:00:02:47 (2026-12-04 08:44:58)
-(3.668e+04) Est. wall time: 00:00:02:09 (2026-12-04 08:44:55)
-(4.019e+04) Est. wall time: 00:00:01:37 (2026-12-04 08:44:58)
-(4.374e+04) Est. wall time: 00:00:01:01 (2026-12-04 08:44:57)
-(4.728e+04) Est. wall time: 00:00:00:26 (2026-12-04 08:44:57)
-Finished at time 5.000e+04, dt 3.633e-02
-flucs given in 7 minutes, 59 seconds (1379346 steps).
+Starting at time 0.000e+00, dt 3.633e-02
+(3.497e+03) Est. wall time: 00:00:01:55 (2026-12-10 12:10:21)
+(7.081e+03) Est. wall time: 00:00:00:50 (2026-12-10 12:10:19)
+Finished at time 1.000e+04, dt 3.361e-02
+flucs given in 3 minutes, 30 seconds (281728 steps).
 
