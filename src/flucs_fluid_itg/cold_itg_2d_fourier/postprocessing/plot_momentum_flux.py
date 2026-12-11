@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 from flucs.postprocessing import FlucsPostProcessing
 from flucs.utilities.messages import flucsprint
 
-from flucs_fluid_itg.cold_itg_2d_fourier.postprocessing._profile_helpers import (
+from flucs_fluid_itg.cold_itg_2d_fourier.postprocessing._profile_helpers import (  # noqa: E501
     load_profile_averages,
     parse_time_window,
     spectral_derivative,
@@ -45,7 +45,6 @@ def plot_momentum_flux(post, args):
 
     # Iterate over output files
     for nc_path in nc_paths:
-
         # Load and time average the momentum-flux profiles
         average = load_profile_averages(
             post,
@@ -135,7 +134,6 @@ def plot_momentum_flux(post, args):
 
 
 if __name__ == "__main__":
-
     # Setup parser
     parser = argparse.ArgumentParser(
         parents=[FlucsPostProcessing.parser()],

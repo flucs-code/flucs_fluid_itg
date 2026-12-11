@@ -15,6 +15,20 @@ there before changing an inherited interface. This plugin and that checkout
 usually need matching development branches; the dependency in `pyproject.toml`
 is deliberately unpinned, so compatibility is not enforced by packaging.
 
+## Shared framework guidance
+
+Before running, implementing, testing, or modifying this system, read
+`AGENTS.md` and `src/flucs/solvers/fourier/fourier_system.md` in the compatible
+core flucs checkout. These provide the shared workflows and numerical contracts;
+this repository retains responsibility for its physical model and references.
+Locate core through the active installation or workspace rather than assuming
+a fixed path. Match the core checkout to the plugin's development state.
+
+Remote copies on GitHub's `main` branch:
+[core agent guide](https://github.com/flucs-code/flucs/blob/main/AGENTS.md) and
+[Fourier system guide](https://github.com/flucs-code/flucs/blob/main/src/flucs/solvers/fourier/fourier_system.md). Prefer the compatible local versions when
+working on development branches.
+
 ## Repository map and entry points
 
 - `pyproject.toml` registers `ColdITG2DFourier` in the `flucs.systems` entry-point
@@ -31,9 +45,10 @@ is deliberately unpinned, so compatibility is not enforced by packaging.
   `FourierSystem` defaults. Defaults are loaded through the system MRO, based on
   module and TOML stem names; preserve this naming/layout convention.
 - `cold_itg_2d_fourier_diagnostics.py` defines the system runtime diagnostics.
-- `cold_itg_2d_fourier/postprocessing/_profile_helpers.py` contains CPU-only,
-  restart-aware time-averaging and spectral-derivative helpers shared by the
-  profile plotting scripts. Its leading underscore keeps it out of `flucs -p`.
+- `cold_itg_2d_fourier/postprocessing/_profile_helpers.py` contains CPU-only
+  profile loading, window selection, metadata checks, and spectral derivatives
+  shared by the profile plotting scripts. Its leading underscore keeps it
+  out of `flucs -p`.
 - `cold_itg_2d_fourier/postprocessing/*.py` contains discoverable standalone
   postprocessing scripts. `flucs -p` finds both solver and system scripts by
   inspecting the installed class locations.
@@ -274,9 +289,10 @@ balance panel for each simulation. It warns when generic hyperdissipation is
 active because `Pi_t + Pi_d` omits that contribution. Both profile scripts
 honour `--groups`, accept either `--time START:END` or `--fraction` (never
 both), and default to the final 20% when neither is supplied. Time bounds are
-inclusive. They integrate each output group separately with trapezoidal
-physical-time weighting, combine integrals and durations, allow one shared
-restart endpoint, and reject positive-duration overlap. Preserve validation
+inclusive. The profile loader uses `post.avg` with restart boundaries for
+trapezoidal physical-time weighting, allows one shared restart endpoint, and
+rejects positive-duration overlap. The former `time_average_segments` helper
+and its `TimeAverage` result type have been removed. Preserve validation
 of monotonic times, at least two samples and positive selected duration,
 compatible `x` grids, finite data, and consistent `gamma_max`, `kappaT`,
 `chi`, `coeffa`, and `coeffb` across contributing groups.

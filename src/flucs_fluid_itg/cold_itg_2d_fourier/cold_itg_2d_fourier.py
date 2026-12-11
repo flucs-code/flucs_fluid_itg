@@ -3,6 +3,7 @@ Pseudospectral Fourier implementation of the Ivanov et al. (2020) 2D fluid
 ITG system. The nonlinear term is handled explicitly using the Adams-Bashforth
 3-step method.
 """
+
 from typing import ClassVar
 
 import cupy as cp
@@ -66,9 +67,7 @@ class ColdITG2DFourier(FourierSystem):
         zonal_average_cuda_grid = (self.nx,)
         zonal_average_shared_mem = 32 * self.float().nbytes
 
-        nonlinear_bits_shared_mem = (
-            self.cuda_block_size * self.float().nbytes
-        )
+        nonlinear_bits_shared_mem = self.cuda_block_size * self.float().nbytes
 
         # System-specific kernels
         self.find_derivatives_kernel = KernelWrapper(
@@ -100,7 +99,7 @@ class ColdITG2DFourier(FourierSystem):
             current_time,
             current_step: int,
             fields: cp.ndarray,
-            memory_dict: dict
+            memory_dict: dict,
         ) -> None:
             fourier_derivatives = memory_dict["first_intermediates_fourier"]
             self.find_derivatives_kernel(
@@ -113,7 +112,7 @@ class ColdITG2DFourier(FourierSystem):
             current_time,
             current_step: int,
             calculate_cfl: bool,
-            memory_dict: dict
+            memory_dict: dict,
         ) -> None:
             # Get dxphi in whichever array (shifted or unshifted) is
             # currently being evaluated.
@@ -170,19 +169,31 @@ class ColdITG2DFourier(FourierSystem):
         # GPU arrays
 
         # Pointers to phi and T for easier access
-        self.phi = [cp.ndarray((self.nz, self.nx, self.half_ny),
-                               dtype=self.complex,
-                               memptr=self.fields[0][0, 0, 0, 0].data),
-                    cp.ndarray((self.nz, self.nx, self.half_ny),
-                               dtype=self.complex,
-                               memptr=self.fields[1][0, 0, 0, 0].data),]
+        self.phi = [
+            cp.ndarray(
+                (self.nz, self.nx, self.half_ny),
+                dtype=self.complex,
+                memptr=self.fields[0][0, 0, 0, 0].data,
+            ),
+            cp.ndarray(
+                (self.nz, self.nx, self.half_ny),
+                dtype=self.complex,
+                memptr=self.fields[1][0, 0, 0, 0].data,
+            ),
+        ]
 
-        self.T = [cp.ndarray((self.nz, self.nx, self.half_ny),
-                             dtype=self.complex,
-                             memptr=self.fields[0][1, 0, 0, 0].data),
-                  cp.ndarray((self.nz, self.nx, self.half_ny),
-                             dtype=self.complex,
-                             memptr=self.fields[1][1, 0, 0, 0].data),]
+        self.T = [
+            cp.ndarray(
+                (self.nz, self.nx, self.half_ny),
+                dtype=self.complex,
+                memptr=self.fields[0][1, 0, 0, 0].data,
+            ),
+            cp.ndarray(
+                (self.nz, self.nx, self.half_ny),
+                dtype=self.complex,
+                memptr=self.fields[1][1, 0, 0, 0].data,
+            ),
+        ]
 
         if not self.input["setup.linear"]:
             # All fields and derivatives to be transformed to real space
@@ -204,8 +215,7 @@ class ColdITG2DFourier(FourierSystem):
             # The arrays for the above are handled by FourierSystem
             # Here follow all the ITG-specific ones
 
-            self.real_dxphi_zonal = cp.zeros((self.nx,),
-                                             dtype=self.float)
+            self.real_dxphi_zonal = cp.zeros((self.nx,), dtype=self.float)
 
     def _interpret_input(self):
         """Checks if the input file makes sense"""
@@ -224,22 +234,26 @@ class ColdITG2DFourier(FourierSystem):
 
     def setup_cuda_definitions(self) -> None:
         # System-specific constants for the kernels
-        self.module_options.define_float("CHI",
-                                         self.input["parameters.chi"])
-        self.module_options.define_float("COEFFA_TIMES_CHI",
-                                         self.input["parameters.coeffa"]
-                                         * self.input["parameters.chi"])
+        self.module_options.define_float("CHI", self.input["parameters.chi"])
+        self.module_options.define_float(
+            "COEFFA_TIMES_CHI",
+            self.input["parameters.coeffa"] * self.input["parameters.chi"],
+        )
 
-        self.module_options.define_float("COEFFB_TIMES_CHI",
-                                         self.input["parameters.coeffb"]
-                                         * self.input["parameters.chi"])
+        self.module_options.define_float(
+            "COEFFB_TIMES_CHI",
+            self.input["parameters.coeffb"] * self.input["parameters.chi"],
+        )
 
-        self.module_options.define_float("KAPPA_T",
-                                         self.input["parameters.kappaT"])
-        self.module_options.define_float("KAPPA_N",
-                                         self.input["parameters.kappan"])
-        self.module_options.define_float("KAPPA_B",
-                                         self.input["parameters.kappaB"])
+        self.module_options.define_float(
+            "KAPPA_T", self.input["parameters.kappaT"]
+        )
+        self.module_options.define_float(
+            "KAPPA_N", self.input["parameters.kappan"]
+        )
+        self.module_options.define_float(
+            "KAPPA_B", self.input["parameters.kappaB"]
+        )
 
         # Call this to compile the module
         super().setup_cuda_definitions()
@@ -269,14 +283,9 @@ class ColdITG2DFourier(FourierSystem):
         super().finish_time_step()
 
     def compute_linear_matrix_reference(self) -> np.ndarray:
-
         # Initialise linear matrix
         linear_matrix = np.zeros(
-            (
-                self.number_of_fields,
-                self.number_of_fields,
-                *self.half_tuple
-            ),
+            (self.number_of_fields, self.number_of_fields, *self.half_tuple),
             dtype=self.complex,
         )
 
@@ -300,20 +309,20 @@ class ColdITG2DFourier(FourierSystem):
 
         # phi-phi
         linear_matrix[0, 0, :, :, :] = (
-                    + a * chi * (kperp2**2)
-                    - 1j * (kappaB - kappan) * ky
-                    - 1j * kappaT * kperp2 * ky
-                    ) / eta
+            +a * chi * (kperp2**2)
+            - 1j * (kappaB - kappan) * ky
+            - 1j * kappaT * kperp2 * ky
+        ) / eta
 
         # phi-T
         linear_matrix[0, 1, :, :, :] = (
-                    - b * chi * (kperp2**2)
-                    - 1j * kappaB * ky) / eta
+            -b * chi * (kperp2**2) - 1j * kappaB * ky
+        ) / eta
 
         # T-phi
         linear_matrix[1, 0, :, :, :] = 1j * kappaT * ky
 
         # T-T
-        linear_matrix[1, 1, :, :, :] = chi*kperp2
+        linear_matrix[1, 1, :, :, :] = chi * kperp2
 
         return linear_matrix

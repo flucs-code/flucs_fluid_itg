@@ -1,0 +1,39 @@
+
+****************************************************************
+
+             ██████  ████
+            ███░░███░░███
+           ░███ ░░░  ░███  █████ ████  ██████   █████
+          ███████    ░███ ░░███ ░███  ███░░███ ███░░
+         ░░░███░     ░███  ░███ ░███ ░███ ░░░ ░░█████
+           ░███      ░███  ░███ ░███ ░███  ███ ░░░░███
+           █████     █████ ░░████████░░██████  ██████
+          ░░░░░     ░░░░░   ░░░░░░░░  ░░░░░░  ░░░░░░
+
+****************************************************************
+
+2026-12-10 12:07:17
+Version: 0.1.dev524+g47f473e82.d20260918
+
+System: ColdITG2DFourier
+Solver: FourierSolver
+Precision: single
+Dealiasing method: two-thirds (rectangular, standard) 
+Effective solved grid: (nz, nx, ny) = (1, 341, 341)
+Timestepping method: classic Runge-Kutta 4 (continuous)
+Restart file: /mnt/newusers/ivanov/data/flucs/itg_tests/repo_test_statistics/restart.initial.nc
+cuFFT wrapper: flucs
+netCDF output group: 0
+Initial condition reality error: 1.349e-06
+Total number of solved modes: 116281 / 262144 (44.36%)
+
+[ColdITG2DFourier] WARNING: Skipping linear matrix check.
+
+(0) NVIDIA GeForce RTX 2080 Ti: 0.213 / 10.580 GB (2.01%)
+
+Starting at time 0.000e+00, dt 3.633e-02
+(3.497e+03) Est. wall time: 00:00:01:55 (2026-12-10 12:10:21)
+(7.081e+03) Est. wall time: 00:00:00:50 (2026-12-10 12:10:19)
+Finished at time 1.000e+04, dt 3.361e-02
+flucs given in 3 minutes, 30 seconds (281728 steps).
+

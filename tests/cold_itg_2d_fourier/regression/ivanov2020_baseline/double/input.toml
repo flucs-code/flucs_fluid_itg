@@ -1,0 +1,61 @@
+[setup]
+solver = "FourierSolver"
+system = "ColdITG2DFourier"
+linear = false
+precision = "double"
+compiler_flags = ["--use_fast_math","-D__NV_NO_VECTOR_DEPRECATION_DIAG"]
+check_linear_matrix = false
+
+[parameters]
+kappaT = 0.36
+chi = 0.1
+
+[dimensions]
+Lx = 100.0
+Ly = 100.0
+
+nx = 512
+ny = 512
+
+[dealiasing]
+method = "two-thirds"
+
+[timestepping]
+method = "rk4"
+
+[time]
+dt_max = 0.015625
+max_cfl = 0.8
+tfinal = 10.0
+dt_method = "continuous"
+
+[restart]
+write_restart_file = true
+restart_if_exists = false
+restart_from = "restart.initial.nc"
+reset_time = true
+write_steps = 10000
+
+[output]
+write_steps = 640
+
+[output.time]
+save_steps = 1
+diags = ["heatflux"]
+
+[output.0d]
+save_steps = 1
+diags = ["heatflux", "free_energy"]
+
+[output.1d]
+save_steps = 1
+diags = ["momentum_flux", "zonal_profiles"]
+
+[output.3d]
+save_steps = -1
+
+[output.realspace]
+save_steps = -1
+diags = [
+    {name = "realspace_data", options = { locations = [":,0,:,:"], compute_on_gpu = true}},
+]

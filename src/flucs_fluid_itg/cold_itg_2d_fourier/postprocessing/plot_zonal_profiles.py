@@ -4,10 +4,9 @@ import argparse
 import pathlib as pl
 
 import matplotlib.pyplot as plt
-
 from flucs.postprocessing import FlucsPostProcessing
 
-from flucs_fluid_itg.cold_itg_2d_fourier.postprocessing._profile_helpers import (
+from flucs_fluid_itg.cold_itg_2d_fourier.postprocessing._profile_helpers import (  # noqa: E501
     load_profile_averages,
     parse_time_window,
     spectral_derivative,
@@ -29,7 +28,6 @@ def plot_zonal_profiles(post, args):
 
     # Iterate over output files
     for nc_path in nc_paths:
-
         # Load and time average the profile data
         average = load_profile_averages(
             post,
@@ -70,12 +68,8 @@ def plot_zonal_profiles(post, args):
         axes[1].set_ylabel(r"$u_y=\partial_x\overline{\phi}$")
 
         axes[2].plot(x, shear, color="tab:orange")
-        axes[2].axhline(
-            average.gamma_max, color="black", linestyle="dotted"
-        )
-        axes[2].axhline(
-            -average.gamma_max, color="black", linestyle="dotted"
-        )
+        axes[2].axhline(average.gamma_max, color="black", linestyle="dotted")
+        axes[2].axhline(-average.gamma_max, color="black", linestyle="dotted")
         axes[2].set_ylabel(r"$S=\partial_x^2\overline{\phi}$")
 
         axes[3].plot(x, temperature, color="tab:red")
@@ -106,7 +100,6 @@ def plot_zonal_profiles(post, args):
 
 
 if __name__ == "__main__":
-
     # Setup parser
     parser = argparse.ArgumentParser(
         parents=[FlucsPostProcessing.parser()],
